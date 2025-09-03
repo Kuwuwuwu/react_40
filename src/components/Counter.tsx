@@ -1,9 +1,9 @@
-import { useSelector, useDispatch } from 'react-redux';
+import { useAppDispatch, useAppSelector } from '../store/hooks/useTypedHooks';
 import { increment, decrement } from '../store/slices/counterSlice';
 
 const Counter = () => {
-  const value = useSelector((state: any) => state.counter.value);
-  const dispatch = useDispatch();
+  const value = useAppSelector(state => state.counter.value);
+  const dispatch = useAppDispatch();
 
   return (
     <div>
