@@ -2,6 +2,8 @@ import React from 'react';
 import ControlledForm from './components/ControlledForm';
 import UncontrolledForm from './components/UncontrolledForm';
 import DataFetcher from './components/DataFetcher';
+import Users from './Users';
+
 
 function App() {
   return (
@@ -17,5 +19,15 @@ function App() {
     </div>
   );
 }
+
+function App() {
+  return (
+    <div>
+      <h1>Мій React + Vite сайт</h1>
+      <Users />
+    </div>
+  );
+}
+
 
 export default App;
