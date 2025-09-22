@@ -1,34 +1,16 @@
-import { useEffect, useState } from 'react';
-import axios from 'axios';
+import { useContext } from 'react';
+import { UserContext } from '../context/UserContext';
+import UserItem from './UserItem';
 
 function Users() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    axios.get('https://jsonplaceholder.typicode.com/users')
-      .then(response => {
-        setUsers(response.data);
-        setLoading(false);
-      })
-      .catch(error => {
-        console.error('Помилка при завантаженні користувачів:', error);
-        setLoading(false);
-      });
-  }, []);
-
-  if (loading) return <p>Завантаження...</p>;
+  const { users } = useContext(UserContext);
 
   return (
     <div>
       <h2>Список користувачів</h2>
-      <ul>
-        {users.map(user => (
-          <li key={user.id}>
-            <strong>{user.name}</strong> — {user.email}
-          </li>
-        ))}
-      </ul>
+      {users.map(user => (
+        <UserItem key={user.id} user={user} />
+      ))}
     </div>
   );
 }
