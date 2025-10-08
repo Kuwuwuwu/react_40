@@ -3,7 +3,7 @@ import User from '../models/User.js';
 
 const router = express.Router();
 
-// Отримати всіх користувачів
+// GET /api/users
 router.get('/', async (req, res) => {
   try {
     const users = await User.find();
@@ -13,7 +13,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Додати нового користувача
+// POST /api/users
 router.post('/', async (req, res) => {
   try {
     const user = new User(req.body);
