@@ -2,14 +2,11 @@ const express = require('express');
 const cors = require('cors');
 const app = express();
 
-// Глобальні middleware
-app.use(cors());
-app.use(express.json());
-app.use(require('./middleware/errorHandler'));
+// ✅ Глобальні middleware
+app.use(cors()); // дозволяє запити з React
+app.use(express.json()); // парсить JSON тіла запитів
+app.use(require('./middleware/errorHandler')); // обробка помилок
 
-// middleware/validateRequest.js
-module.exports = (schema) => (req, res, next) => {
-  const { error } = schema.validate(req.body);
-  if (error) return res.status(400).json({ message: error.details[0].message });
-  next();
-};
+// Далі — маршрути
+app.use('/api/users', require('./routes/userRoutes'));
+app.use('/api/posts', require('./routes/postRoutes'));
