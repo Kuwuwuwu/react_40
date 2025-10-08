@@ -15,3 +15,4 @@ app.use('/api/posts', postRoutes);
 app.use(errorHandler);
 
 export default app;
+
