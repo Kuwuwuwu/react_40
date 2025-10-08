@@ -1,13 +1,27 @@
-// server/routes/userRoutes.js
 import express from 'express';
-import { createUser, getUsers } from '../controllers/userController.js';
+import User from '../models/User.js';
 
 const router = express.Router();
 
-// Створення користувача
-router.post('/', createUser);
+// Отримати всіх користувачів
+router.get('/', async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json(users);
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
+  }
+});
 
-// Отримання списку користувачів
-router.get('/', getUsers);
+// Додати нового користувача
+router.post('/', async (req, res) => {
+  try {
+    const user = new User(req.body);
+    await user.save();
+    res.status(201).json(user);
+  } catch (err) {
+    res.status(400).json({ error: 'Invalid data' });
+  }
+});
 
 export default router;
