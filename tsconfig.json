@@ -9,6 +9,6 @@
     "forceConsistentCasingInFileNames": true,
     "baseUrl": "client/src"
   },
-  "include": ["client/src", "server/models", "server/controllers", "server/routes", "server/server.js"],
+  "include": ["client/src", "server/models", "server/controllers", "server/routes", "server/server.js", "client/src/main.jsx"],
   "exclude": ["node_modules"]
 }
