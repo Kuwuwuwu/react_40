@@ -1,12 +1,18 @@
-const express = require('express');
-const cors = require('cors');
+import express from 'express';
+import cors from 'cors';
+import errorHandler from './middleware/errorHandler.js';
+
 const app = express();
 
-// ✅ Глобальні middleware
-app.use(cors()); // дозволяє запити з React
-app.use(express.json()); // парсить JSON тіла запитів
-app.use(require('./middleware/errorHandler')); // обробка помилок
+app.use(cors());
+app.use(express.json());
+app.use(errorHandler);
 
-// Далі — маршрути
-app.use('/api/users', require('./routes/userRoutes'));
-app.use('/api/posts', require('./routes/postRoutes'));
+
+import userRoutes from './routes/userRoutes.js';
+import postRoutes from './routes/postRoutes.js';
+
+app.use('/api/users', userRoutes);
+app.use('/api/posts', postRoutes);
+
+export default app;
