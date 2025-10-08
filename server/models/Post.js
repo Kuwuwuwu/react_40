@@ -1,4 +1,5 @@
-const mongoose = require('mongoose');
+// server/models/Post.js
+import mongoose from 'mongoose';
 
 const postSchema = new mongoose.Schema({
   title: {
@@ -17,4 +18,4 @@ const postSchema = new mongoose.Schema({
   }
 }, { timestamps: true });
 
-module.exports = mongoose.model('Post', postSchema);
+export default mongoose.model('Post', postSchema);
