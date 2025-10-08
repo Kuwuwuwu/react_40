@@ -7,8 +7,8 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "baseUrl": "src"
+    "baseUrl": "client/src"
   },
-  "include": ["src"],
+  "include": ["client/src", "server/models", "server/controllers", "server/routes"],
   "exclude": ["node_modules"]
 }
