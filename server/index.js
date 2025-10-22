@@ -1,5 +1,17 @@
 import express from "express";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Віддавати статичні файли з React-білду
+app.use(express.static(path.join(__dirname, "../client/dist")));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "../client/dist/index.html"));
+});
 
 const app = express();
 app.use(cors());
@@ -67,11 +79,8 @@ app.post("/api/posts", (req, res) => {
   res.status(201).json(newPost);
 });
 
-// Додатковий тестовий маршрут
-app.get("/api/hello", (req, res) => {
-  res.json({ message: "Hello from Express backend!" });
+app.get("/", (req, res) => {
+  res.send("Backend працює! Використовуй /api/hello або інші маршрути.");
 });
 
-app.listen(3001, () => {
-  console.log("✅ Server running on http://localhost:3001");
-});
+app.listen(3001, () => console.log("✅ Server running on http://localhost:3001"));
