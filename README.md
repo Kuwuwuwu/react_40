@@ -1,12 +1,54 @@
-# React + Vite
+React + Express Fullstack App 🚀
+📌 Overview
+This project is a fullstack web application built with React (Vite) on the frontend and Express on the backend.
+It demonstrates how to integrate a REST API with a modern React client, including theme switching, user management, and posts.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🛠️ Tech Stack
+- Frontend: React 18, Vite
+- Backend: Node.js, Express 5, CORS
+- Other: REST API, Fetch API
 
-Currently, two official plugins are available:
+⚙️ Installation & Setup
+1. Clone the repository
+git clone https://github.com/Kuwuwuwu/react_40.git
+cd react_40
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Expanding the ESLint configuration
+2. Start the backend
+cd server
+npm install
+npm start
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+Backend runs on: http://localhost:3001
+3. Start the frontend
+cd client   # or project root if client/ doesn’t exist
+npm install
+npm run dev
+
+
+Frontend runs on: http://localhost:5173
+
+🔗 API Endpoints
+- GET /api/hello → test message
+- GET /api/theme → get current theme
+- POST /api/theme → update theme ({ theme: "light" | "dark" })
+- GET /api/users → list all users
+- GET /api/users/:id → get single user
+- POST /api/users → create new user
+- GET /api/posts → list all posts
+- POST /api/posts → create new post
+
+📦 Production Build
+- Build the frontend:
+cd client
+npm run build
+- → generates a dist/ folder
+- Express serves the build automatically:
+- /api/... → API routes
+- / → React app
+📸 Screenshots (optional)(Add screenshots of your app here for recruiters and reviewers)
+
+✨ Author- Marharyta 👩‍💻
+- GitHub: Kuwuwuwu
+
