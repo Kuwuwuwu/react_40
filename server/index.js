@@ -63,10 +63,9 @@ app.post("/api/posts", (req, res) => {
 // 🔹 Віддача React-білду (для продакшну)
 app.use(express.static(path.join(__dirname, "../dist"))); // або "../client/dist"
 
-app.get("*", (req, res) => {
+app.get(/.*/, (req, res) => {
   res.sendFile(path.join(__dirname, "../dist/index.html"));
 });
-
 // 🔹 Кореневий маршрут (опціонально)
 app.get("/", (req, res) => {
   res.send("Backend працює! Використовуй /api/... маршрути.");
