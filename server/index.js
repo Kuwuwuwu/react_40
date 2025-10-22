@@ -23,6 +23,50 @@ app.post("/api/theme", (req, res) => {
   res.status(400).json({ success: false, message: "Невірне значення теми" });
 });
 
+// 🔹 Список користувачів
+let users = [
+  { id: 1, name: "Margarita", email: "margo@example.com" },
+  { id: 2, name: "Alex", email: "alex@example.com" },
+];
+
+// GET: всі користувачі
+app.get("/api/users", (req, res) => {
+  res.json(users);
+});
+
+// GET: один користувач
+app.get("/api/users/:id", (req, res) => {
+  const user = users.find(u => u.id === Number(req.params.id));
+  if (user) return res.json(user);
+  res.status(404).json({ message: "Користувача не знайдено" });
+});
+
+// POST: додати користувача
+app.post("/api/users", (req, res) => {
+  const { name, email } = req.body;
+  const newUser = { id: Date.now(), name, email };
+  users.push(newUser);
+  res.status(201).json(newUser);
+});
+
+// 🔹 Фейкові пости
+let posts = [
+  { id: 1, title: "Мій перший пост", content: "Привіт, це демо API!" },
+];
+
+// GET: всі пости
+app.get("/api/posts", (req, res) => {
+  res.json(posts);
+});
+
+// POST: створити пост
+app.post("/api/posts", (req, res) => {
+  const { title, content } = req.body;
+  const newPost = { id: Date.now(), title, content };
+  posts.push(newPost);
+  res.status(201).json(newPost);
+});
+
 // Додатковий тестовий маршрут
 app.get("/api/hello", (req, res) => {
   res.json({ message: "Hello from Express backend!" });
